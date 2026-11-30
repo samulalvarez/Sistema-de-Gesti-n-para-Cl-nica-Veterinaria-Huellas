@@ -129,6 +129,10 @@ int main()
     vector<string> razas;
     vector<int> edades;
     vector<string> propietarios;
+    vector<int> codigoConsulta;
+    vector<string> fechas;
+    vector<string> motivos;
+    vector<string> observaciones;
 
     int opcion;
 
@@ -215,6 +219,7 @@ int main()
         case 7:
              cout << "Registrar consulta veterinaria...\n";
              this_thread::sleep_for(chrono::seconds(5));
+             registrarConsulta(codigos,nombres,codigoConsulta,fechas,motivos,observaciones);
             break;    
         case 0:
             cout << "Hasta pronto\n";
