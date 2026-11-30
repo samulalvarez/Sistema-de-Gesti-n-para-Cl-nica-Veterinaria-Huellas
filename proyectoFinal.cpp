@@ -36,6 +36,7 @@ int buscarPorTexto(const vector<string> &campo, const string &valor, const vecto
     if (!encontrado)
     {
         cout << "No se encontraron mascotas.\n";
+        
     }
     return -1;
 }
@@ -148,6 +149,65 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
     } while (opcion != 0);
 }
 
+
+
+
+void menuModificar( int codigoBuscarModificar, vector<string> &nombres,  vector<int> &edades,  vector<string> &propietarios)
+{
+    int opcionModificar;
+    string nuevoNombre;
+    int nuevaEdad;
+
+    do
+    {
+        cout << "1. Modificar Nombre de la Mascota" << endl;
+        cout << "2. Modificar edad de la Mascota" << endl;
+        cout << "3. Modificar Nombre del propietario de la Mascota" << endl;
+        cout << "0. Volver al Menu Principal" << endl;
+
+        cin >> opcionModificar;
+        cin.ignore();
+
+        switch (opcionModificar)
+        {
+        case 1:
+            cout << "Ingrese el nuevo nombre: " ;
+            getline(cin, nuevoNombre);
+            nombres[codigoBuscarModificar] = nuevoNombre;
+            cout << "Cambio de Nombre Exitoso!" << endl;
+            this_thread::sleep_for(chrono::seconds(2));
+            break;
+        case 2:
+            cout <<"ingrese la nueva edad de la mascota: " ;
+            cin >> nuevaEdad;
+            cin.ignore();
+            edades[codigoBuscarModificar] = nuevaEdad;
+            cout << "Cambio de Edad Exitoso!" << endl;
+            this_thread::sleep_for(chrono::seconds(2));
+            break;
+        case 3: 
+            cout << "Ingrese el nuevo nombre del propietario: " ;
+            cin >> nuevoNombre;
+            propietarios[codigoBuscarModificar] = nuevoNombre;
+            cout << "Cambio de Nombre Exitoso!" << endl;
+            this_thread::sleep_for(chrono::seconds(2));
+            break;
+        
+        case 0:
+            break;
+           
+        default:
+
+            cout << "Opcion invalida\n" << endl;
+            break;
+        }
+
+    } while (opcionModificar != 0);
+}
+
+
+
+
 int main()
 {
 
@@ -255,10 +315,23 @@ int main()
             cout << "Ingrese el metodo por el cual quieres buscar la mascota: \n";
             menuBusqueda(codigos, nombres, especies, razas, edades, propietarios);
             break;
-        case 4:
+        case 4:{
+            int codigoBuscarModificar;
+        
             cout << "Modificar...\n";
             this_thread::sleep_for(chrono::seconds(5));
+            cout << endl;
+            cout << "Ingrese el codigo de la mascota a buscar" << endl;
+            cin >> codigoBuscarModificar;
+            cin.ignore();
+            codigoBuscarModificar = buscarPorNumero(codigos, codigoBuscarModificar, codigos, nombres, especies, razas, edades, propietarios);
+
+            if (codigoBuscarModificar != -1){
+                menuModificar( codigoBuscarModificar ,nombres, edades, propietarios);
+            }
+           
             break;
+        }
         case 5:
             cout << "Eliminar...\n";
             this_thread::sleep_for(chrono::seconds(5));
