@@ -107,7 +107,6 @@ int buscarPorTexto(const vector<string> &campo, const string &valor, const vecto
     if (!encontrado)
     {
         cout << "No se encontraron mascotas.\n";
-        
     }
     return -1;
 }
