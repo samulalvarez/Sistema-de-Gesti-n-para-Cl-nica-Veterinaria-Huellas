@@ -7,6 +7,119 @@
 
 using namespace std;
 
+
+//FUNCION PARA REGISTRAR CONSULTAS
+
+void registrarConsulta(const vector<int>& codigos, const vector<string>& nombres,  vector<int>& codigoConsulta, vector<string>&fechas, vector<string>&motivos,vector<string>&observaciones) 
+{
+
+  if (codigos.empty())
+  {
+    cout << "No hay mascotas registradas. Por favor, registre una mascota primero." << endl;
+    return;
+  }
+
+  int codigo;
+  bool encontrado = false;
+
+  cout << "Ingrese el código de la mascota: ";
+  cin >> codigo;
+
+  // SE BUSCA LA MASCOTA
+    for (int i = 0; i < codigos.size(); i++)
+    {
+       if (codigos[i] == codigo)
+       { 
+        encontrado = true;
+        break; 
+        }
+    }
+    
+    if (encontrado)
+    { 
+        string fecha, motivo, observacion;
+
+        cout <<"Mascota encontrada: " <<endl; 
+
+        cout << "Ingrese la fecha de la consulta (dd/mm/aaaa): "<< endl;
+        cin >> fecha;
+
+        cout << "Ingrese el motivo de la consulta: "<< endl;
+        cin >> motivo;
+
+        cout << "Ingrese las observaciones de la consulta: "<< endl;
+        cin >> observacion;
+
+
+       codigoConsulta.push_back(codigo);
+       fechas.push_back(fecha);
+       motivos.push_back(motivo);
+       observaciones.push_back(observacion);
+
+        cout << "Consulta registrada exitosamente. " << endl;
+    }
+    else
+    {
+        cout << "No se encontró una mascota con el código ingresado." << endl;
+
+    }
+}    
+
+// FUNCION PARA CONSULTAR EL HISTORIAL
+
+void consultarHistorial(const vector<int>& codigos,const vector<string>& nombres,const vector<int>& codigosConsultas,const vector<string>& fechas,const vector<string>& motivos,const vector<string>& observaciones)
+{
+
+    int codigo;
+    bool encontrado = false;
+    int totalConsultas = 0;
+
+    cout << "Ingrese el código de la mascota: "<< endl;
+    cin >> codigo;
+
+    //Se busca la mascota
+    for (int i = 0; i < codigos.size(); i++)
+    {
+        if (codigos[i] == codigo)
+        {
+            cout << "Mascota encontrada: " << nombres[i] << endl;
+            encontrado = true;
+            break; 
+        }    
+    }
+    if (!encontrado)
+    {
+        cout << "Mascota no encontrada. "<< endl;
+        return; 
+    }
+    
+    cout << "----------------HISTORIAL DE CONSULTAS----------------" <<endl; 
+
+      //se recorren las consultas
+      for (int i = 0; i < codigosConsultas.size(); i++)
+      {
+        if (codigosConsultas[i] == codigo)
+        {
+            cout << "Fecha: " << fechas[i] << endl;
+            cout << "Motivo: " << motivos[i] << endl;
+            cout << "Observaciones: " << observaciones[i] << endl;
+            cout << "----------------------------------------" << endl;
+            totalConsultas++;
+        }
+      }
+
+      cout << "Total de consultas registradas: " << totalConsultas << endl;
+    }
+      //OTRA FUNCION pero para contar consultas
+
+    void estadisticasConsultas(const vector<int>&codigoConsulta)
+    { 
+        cout << "------------------ESTADISTICAS DE CONSULTAS----------------" << endl;
+        
+        cout << "Total de consultas registradas: " << codigoConsulta.size() << endl;
+    }
+       
+
 int main()
 {
 
