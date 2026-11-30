@@ -7,8 +7,6 @@
 
 using namespace std;
 
-
-
 void mostrarMascota(int i, const vector<int> &codigos, const vector<string> &nombres, const vector<string> &especies, const vector<string> &razas, const vector<int> &edades, const vector<string> &propietarios)
 {
     cout << "Codigo: " << codigos[i] << endl;
@@ -24,7 +22,7 @@ void mostrarMascota(int i, const vector<int> &codigos, const vector<string> &nom
 }
 
 // Para buscar por campos tipo string
-int  buscarPorTexto(const vector<string> &campo, const string &valor, const vector<int> &codigos, const vector<string> &nombres, const vector<string> &especies, const vector<string> &razas, const vector<int> &edades, const vector<string> &propietarios)
+int buscarPorTexto(const vector<string> &campo, const string &valor, const vector<int> &codigos, const vector<string> &nombres, const vector<string> &especies, const vector<string> &razas, const vector<int> &edades, const vector<string> &propietarios)
 {
     bool encontrado = false;
     for (int i = 0; i < campo.size(); i++)
@@ -69,10 +67,9 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
     int opcion;
     int indiceBusqueda;
 
-    
+    do
+    {
 
-    do{   
-        
         cout << "1. Buscar por código\n";
         cout << "2. Buscar por nombre\n";
         cout << "3. Buscar por especie\n";
@@ -84,24 +81,25 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
         cin >> opcion;
         cin.ignore();
 
-        switch (opcion){
+        switch (opcion)
+        {
         case 1:
-            cout << "Ingrese el codigo de la mascota: " ;
+            cout << "Ingrese el codigo de la mascota: ";
             cin >> numero;
             this_thread::sleep_for(chrono::seconds(2));
             indiceBusqueda = buscarPorNumero(codigos, numero, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-                cout << "====================================" << endl;
+            cout << "====================================" << endl;
             break;
         case 2:
-            cout << "Ingrese el nombre de la mascota: " ;
+            cout << "Ingrese el nombre de la mascota: ";
             getline(cin, texto);
             this_thread::sleep_for(chrono::seconds(2));
             indiceBusqueda = buscarPorTexto(nombres, texto, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-                cout << "====================================" << endl;
+            cout << "====================================" << endl;
             break;
         case 3:
             cout << "Ingrese la especie de la mascota: ";
@@ -110,7 +108,7 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorTexto(especies, texto, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-                cout << "====================================" << endl;
+            cout << "====================================" << endl;
             break;
         case 4:
             cout << "Ingrese la raza de la mascota: ";
@@ -119,7 +117,7 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorTexto(razas, texto, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-                cout << "====================================" << endl;
+            cout << "====================================" << endl;
             break;
         case 5:
             cout << "Ingrese la edad de la mascota: ";
@@ -128,7 +126,7 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorNumero(edades, numero, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-                cout << "====================================" << endl;
+            cout << "====================================" << endl;
             break;
         case 6:
             cout << "Ingrese el nombre del propietario de la mascota: ";
@@ -137,20 +135,17 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorTexto(propietarios, texto, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-                cout << "====================================" << endl;
+            cout << "====================================" << endl;
             break;
 
         case 0:
             break;
-            
 
         default:
             cout << "Opción inválida" << endl;
         }
 
-    } while (opcion !=0);
-    
-    
+    } while (opcion != 0);
 }
 
 int main()
@@ -226,9 +221,33 @@ int main()
             break;
         }
         case 2:
+        {
             cout << "Listar...\n";
             this_thread::sleep_for(chrono::seconds(5));
+
+            int totalMascotas = codigos.size();
+            if (totalMascotas == 0)
+            {
+                cout << "No hay mascotas registradas " << endl;
+            }
+            else
+            {
+                for (int i = 0; i < totalMascotas; i++)
+                {
+                    cout << "Mascota # " << i + 1 << endl;
+                    cout << "Código:  " << codigos[i] << endl;
+                    cout << "Nombre:  " << nombres[i] << endl;
+                    cout << "Especies:  " << especies[i] << endl;
+                    cout << "Raza :  " << razas[i] << endl;
+                    cout << "Edad :  " << edades[i] << endl;
+                    cout << "Propietario:  " << propietarios[i] << endl;
+                    cout << "-----------------------------------" << endl;
+                }
+                cout << "Lista de mascotas: " << totalMascotas << endl;
+            }
             break;
+        }
+
         case 3:
             cout << "Buscar...\n";
             this_thread::sleep_for(chrono::seconds(5));
@@ -249,9 +268,9 @@ int main()
             this_thread::sleep_for(chrono::seconds(5));
             break;
         case 7:
-             cout << "Registrar consulta veterinaria...\n";
-             this_thread::sleep_for(chrono::seconds(5));
-            break;    
+            cout << "Registrar consulta veterinaria...\n";
+            this_thread::sleep_for(chrono::seconds(5));
+            break;
         case 0:
             cout << "Hasta pronto\n";
             this_thread::sleep_for(chrono::seconds(5));
