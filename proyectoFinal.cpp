@@ -21,16 +21,16 @@ int main()
 
     do
     {
-        cout << "======== Bienvenido al sistema de gestión de mascotas ========" << endl;
+        cout << "======== Bienvenido al sistema de gestion de mascotas ========" << endl;
         cout << "1. Registrar mascota" << endl;
         cout << "2. Listar mascotas" << endl;
         cout << "3. Buscar mascota" << endl;
         cout << "4. Modificar mascota" << endl;
         cout << "5. Eliminar mascota" << endl;
-        cout << "6. Ver estadísticas" << endl;
+        cout << "6. Ver estadisticas" << endl;
         cout << "7. Registrar consulta veterinaria" << endl;
         cout << "0. Salir" << endl;
-        cout << "Ingrese una opción: ";
+        cout << "Ingrese una opcion: ";
 
         cin >> opcion;
 
@@ -99,6 +99,10 @@ int main()
             cout << "Estadisticas...\n";
             this_thread::sleep_for(chrono::seconds(5));
             break;
+        case 7:
+             cout << "Registrar consulta veterinaria...\n";
+             this_thread::sleep_for(chrono::seconds(5));
+            break;    
         case 0:
             cout << "Hasta pronto\n";
             this_thread::sleep_for(chrono::seconds(5));
