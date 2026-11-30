@@ -6,21 +6,20 @@
 #include <vector>
 
 using namespace std;
-//FUNCION ESTADISTICAS
-void estadisticas(const vector<int>&edades,const vector<string>&especies,const vector<string>&nombres) 
+// FUNCION ESTADISTICAS
+void estadisticas(const vector<int> &edades, const vector<string> &especies, const vector<string> &nombres)
 {
     if (edades.empty())
     {
         cout << "No hay mascotas registradas para mostrar estadísticas." << endl;
         return;
-
     }
     int total = edades.size();
     int sumaEdades = 0;
     int menor = 0;
     int mayor = 0;
 
-    //Se recorren las edades 
+    // Se recorren las edades
     for (int i = 0; i < total; i++)
     {
         sumaEdades += edades[i];
@@ -31,8 +30,8 @@ void estadisticas(const vector<int>&edades,const vector<string>&especies,const v
         if (edades[i] > edades[mayor])
         {
             mayor = i;
-        }  
-    } 
+        }
+    }
     double promedio = (double)sumaEdades / total;
     cout << "Estadísticas de las mascotas registradas:" << endl;
     cout << "Total de mascotas registradas: " << total << endl;
@@ -40,25 +39,24 @@ void estadisticas(const vector<int>&edades,const vector<string>&especies,const v
 
     cout << "Mascota más joven: " << nombres[menor] << " (Edad: " << edades[menor] << ")" << endl;
     cout << "Mascota mayor : " << nombres[mayor] << " (Edad: " << edades[mayor] << ")" << endl;
-    
+
     // CONTARLAS POR ESPECIE y se valida que no se repitan
 
-    cout <<"Mascotas por especie: " << endl;
+    cout << "Mascotas por especie: " << endl;
 
     for (int i = 0; i < total; i++)
     {
-        bool repetida = false; 
+        bool repetida = false;
 
         for (int j = 0; j < i; j++)
         {
             if (especies[i] == especies[j])
             {
                 repetida = true;
-                
             }
         }
-        
-        if (repetida == false) 
+
+        if (repetida == false)
         {
 
             int contador = 0;
@@ -70,13 +68,10 @@ void estadisticas(const vector<int>&edades,const vector<string>&especies,const v
                 }
             }
 
-        cout << especies[i] << ": " << contador << (contador == 1 ? " mascota" : " mascotas") << endl;
-    
+            cout << especies[i] << ": " << contador << (contador == 1 ? " mascota" : " mascotas") << endl;
         }
     }
-
-}    
-
+}
 
 void mostrarMascota(int i, const vector<int> &codigos, const vector<string> &nombres, const vector<string> &especies, const vector<string> &razas, const vector<int> &edades, const vector<string> &propietarios)
 {
@@ -219,10 +214,7 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
     } while (opcion != 0);
 }
 
-
-
-
-void menuModificar( int codigoBuscarModificar, vector<string> &nombres,  vector<int> &edades,  vector<string> &propietarios)
+void menuModificar(int codigoBuscarModificar, vector<string> &nombres, vector<int> &edades, vector<string> &propietarios)
 {
     int opcionModificar;
     string nuevoNombre;
@@ -241,102 +233,104 @@ void menuModificar( int codigoBuscarModificar, vector<string> &nombres,  vector<
         switch (opcionModificar)
         {
         case 1:
-            cout << "Ingrese el nuevo nombre: " ;
+            cout << "Ingrese el nuevo nombre: ";
             getline(cin, nuevoNombre);
             nombres[codigoBuscarModificar] = nuevoNombre;
             cout << "Cambio de Nombre Exitoso!" << endl;
             this_thread::sleep_for(chrono::seconds(2));
             break;
         case 2:
-            cout <<"ingrese la nueva edad de la mascota: " ;
+            cout << "ingrese la nueva edad de la mascota: ";
             cin >> nuevaEdad;
             cin.ignore();
             edades[codigoBuscarModificar] = nuevaEdad;
             cout << "Cambio de Edad Exitoso!" << endl;
             this_thread::sleep_for(chrono::seconds(2));
             break;
-        case 3: 
-            cout << "Ingrese el nuevo nombre del propietario: " ;
+        case 3:
+            cout << "Ingrese el nuevo nombre del propietario: ";
             cin >> nuevoNombre;
             propietarios[codigoBuscarModificar] = nuevoNombre;
             cout << "Cambio de Nombre Exitoso!" << endl;
             this_thread::sleep_for(chrono::seconds(2));
             break;
-        
+
         case 0:
             break;
-           
+
         default:
 
-            cout << "Opcion invalida\n" << endl;
+            cout << "Opcion invalida\n"
+                 << endl;
             break;
         }
 
     } while (opcionModificar != 0);
 }
 
-
-
-
-int buscarPorCodigo (const vector<int>& codigos, int codigoBuscado)
+int buscarPorCodigo(const vector<int> &codigos, int codigoBuscado)
 {
     for (int i = 0; i < codigos.size(); i++)
-    { 
-        if (codigos[i] == codigoBuscado) 
-        { 
-            return i; 
-        }    
-    } 
-    return -1; 
-}    
-
-void eliminarMascota(vector<int>& codigos, vector<string>& nombres,vector<string>& especies, vector<string>& razas,vector<int>& edades, vector<string>& propietarios) 
-{ 
-   if (codigos.empty()) { 
-            cout << "No hay mascotas registradas." << endl; 
-            return;
-           }
-         
-           int codigoEliminar; 
-           cout<< "Ingrese codigo de la mascota a eliminar: ";
-           cin >> codigoEliminar;
-
-         //se busca la posicion de manera lineal 
-           int pos = buscarPorCodigo(codigos, codigoEliminar);
-
-            if (pos == -1 ) { 
-               cout << "La mascota no esta registrada." << endl; 
-               return; 
-            } 
-
-           // confirmacion del proceso (RF-08).  
-            char confirmar; 
-            cout << "Se eliminara a " <<nombres[pos] << " Desea continuar? (s/n): ";
-            cin >> confirmar; 
-
-            if (confirmar != 's' && confirmar != 'S') { 
-                cout << "Proceso cancelado. " << endl;
-                return; 
-            }
-
-            for (int i = pos; i < codigos.size() -1; i++ ) { 
-                codigos [i]      = codigos[i + 1];  
-                nombres [i]      = nombres[i + 1];  
-                especies[i]      = especies[i + 1];  
-                razas [i]        = razas[i + 1];  
-                edades [i]       = edades[i + 1];  
-                propietarios [i] = propietarios[i + 1];  
-            }
-
-            codigos.pop_back();
-            nombres.pop_back();
-            especies.pop_back();
-            razas.pop_back();
-            edades.pop_back();
-            propietarios.pop_back();
-           
-            cout << "Mascota eliminada correctamente." << endl;
+    {
+        if (codigos[i] == codigoBuscado)
+        {
+            return i;
         }
+    }
+    return -1;
+}
+
+void eliminarMascota(vector<int> &codigos, vector<string> &nombres, vector<string> &especies, vector<string> &razas, vector<int> &edades, vector<string> &propietarios)
+{
+    if (codigos.empty())
+    {
+        cout << "No hay mascotas registradas." << endl;
+        return;
+    }
+
+    int codigoEliminar;
+    cout << "Ingrese codigo de la mascota a eliminar: ";
+    cin >> codigoEliminar;
+
+    // se busca la posicion de manera lineal
+    int pos = buscarPorCodigo(codigos, codigoEliminar);
+
+    if (pos == -1)
+    {
+        cout << "La mascota no esta registrada." << endl;
+        return;
+    }
+
+    // confirmacion del proceso (RF-08).
+    char confirmar;
+    cout << "Se eliminara a " << nombres[pos] << " Desea continuar? (s/n): ";
+    cin >> confirmar;
+
+    if (confirmar != 's' && confirmar != 'S')
+    {
+        cout << "Proceso cancelado. " << endl;
+        return;
+    }
+
+    for (int i = pos; i < codigos.size() - 1; i++)
+    {
+        codigos[i] = codigos[i + 1];
+        nombres[i] = nombres[i + 1];
+        especies[i] = especies[i + 1];
+        razas[i] = razas[i + 1];
+        edades[i] = edades[i + 1];
+        propietarios[i] = propietarios[i + 1];
+    }
+
+    codigos.pop_back();
+    nombres.pop_back();
+    especies.pop_back();
+    razas.pop_back();
+    edades.pop_back();
+    propietarios.pop_back();
+
+    cout << "Mascota eliminada correctamente." << endl;
+}
 
 int main()
 {
@@ -445,9 +439,10 @@ int main()
             cout << "Ingrese el metodo por el cual quieres buscar la mascota: \n";
             menuBusqueda(codigos, nombres, especies, razas, edades, propietarios);
             break;
-        case 4:{
+        case 4:
+        {
             int codigoBuscarModificar;
-        
+
             cout << "Modificar...\n";
             this_thread::sleep_for(chrono::seconds(5));
             cout << endl;
@@ -456,20 +451,22 @@ int main()
             cin.ignore();
             codigoBuscarModificar = buscarPorNumero(codigos, codigoBuscarModificar, codigos, nombres, especies, razas, edades, propietarios);
 
-            if (codigoBuscarModificar != -1){
-                menuModificar( codigoBuscarModificar ,nombres, edades, propietarios);
+            if (codigoBuscarModificar != -1)
+            {
+                menuModificar(codigoBuscarModificar, nombres, edades, propietarios);
             }
-           
+
             break;
+        }
 
-
-        case 5: {   /*Parte 5: Modificar y eliminar Requerimientos: RF-05, RF-06*/
+        case 5:
+        { /*Parte 5: Modificar y eliminar Requerimientos: RF-05, RF-06*/
             cout << "Eliminar...\n";
             this_thread::sleep_for(chrono::seconds(5));
 
             eliminarMascota(codigos, nombres, especies, razas, edades, propietarios);
-         }
-
+            break;
+        }
 
         case 6:
             cout << "Estadisticas...\n";
