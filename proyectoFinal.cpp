@@ -4,6 +4,7 @@
 #include <chrono>
 #include <thread>
 #include <vector>
+#include <limits>
 
 using namespace std;
 // FUNCION ESTADISTICAS
@@ -443,6 +444,17 @@ void consultarHistorial(const vector<int>& codigos,const vector<string>& nombres
         
         cout << "Total de consultas registradas: " << codigoConsulta.size() << endl;
     }
+
+    void validacionRegistro(int &validacion){
+        while (cin.fail() || cin.peek() != '\n') { // cin.fail(), me indica si hubo un error en la entrada y cin.peek, mira el siguiente caracter
+            cout << "Dato invalido, Intentelo nuevamente: ";
+            cin.clear(); 
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); //en resumen me borra todo lo que halla en el buffer
+            cin >> validacion;
+           
+        }
+        cin.ignore();
+    }
        
 
 int main()
@@ -488,7 +500,7 @@ int main()
             int codigo;
             cout << "Ingrese el código de la mascota: ";
             cin >> codigo;
-            cin.ignore();
+            validacionRegistro(codigo);
             codigos.push_back(codigo);
 
             string nombre;
@@ -509,7 +521,7 @@ int main()
             int edad;
             cout << "Ingrese la edad de la mascota: ";
             cin >> edad;
-            cin.ignore();
+            validacionRegistro(edad);
             edades.push_back(edad);
 
             string propietario;
