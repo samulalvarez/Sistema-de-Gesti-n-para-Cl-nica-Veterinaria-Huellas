@@ -157,7 +157,8 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorNumero(codigos, numero, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-            cout << "====================================" << endl;
+                cout << "La Mascota se encuentra en la posicion: " << indiceBusqueda + 1;
+                cout << "====================================" << endl;
             break;
         case 2:
             cout << "Ingrese el nombre de la mascota: ";
@@ -166,7 +167,8 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorTexto(nombres, texto, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-            cout << "====================================" << endl;
+                cout << "La Mascota se encuentra en la posicion: " << indiceBusqueda + 1;
+                cout << "====================================" << endl;
             break;
         case 3:
             cout << "Ingrese la especie de la mascota: ";
@@ -175,7 +177,8 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorTexto(especies, texto, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-            cout << "====================================" << endl;
+                cout << "La Mascota se encuentra en la posicion: " << indiceBusqueda + 1;
+                cout << "====================================" << endl;
             break;
         case 4:
             cout << "Ingrese la raza de la mascota: ";
@@ -184,7 +187,8 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorTexto(razas, texto, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-            cout << "====================================" << endl;
+                cout << "La Mascota se encuentra en la posicion: " << indiceBusqueda + 1 << endl;
+                cout << "====================================" << endl;
             break;
         case 5:
             cout << "Ingrese la edad de la mascota: ";
@@ -193,7 +197,8 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorNumero(edades, numero, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-            cout << "====================================" << endl;
+                cout << "La Mascota se encuentra en la posicion: " << indiceBusqueda + 1;
+                cout << "====================================" << endl;
             break;
         case 6:
             cout << "Ingrese el nombre del propietario de la mascota: ";
@@ -202,7 +207,8 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             indiceBusqueda = buscarPorTexto(propietarios, texto, codigos, nombres, especies, razas, edades, propietarios);
             if (indiceBusqueda != -1)
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
-            cout << "====================================" << endl;
+                cout << "La Mascota se encuentra en la posicion: " << indiceBusqueda + 1;
+                cout << "====================================" << endl;
             break;
 
         case 0:
