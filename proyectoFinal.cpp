@@ -50,10 +50,10 @@ void registrarConsulta(const vector<int>& codigos,const vector<string>& nombres,
       cin >> consultas[cantidadConsultas][1];
 
       cout << "Ingrese el motivo de la consulta: ";
-      cin >> consultas[cantidadConsultas][2];
+      getline(cin,consultas[cantidadConsultas][2]);
 
       cout << "Ingrese una observacion general: ";
-      cin >> consultas[cantidadConsultas][3];
+      getline(cin,consultas[cantidadConsultas][3]);
 
       consultas[cantidadConsultas][0] = to_string(codigo);
 
