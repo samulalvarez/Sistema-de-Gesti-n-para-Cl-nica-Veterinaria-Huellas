@@ -481,7 +481,13 @@ int main()
 
     do
     {
-        cout << "======== Bienvenido al sistema de gestion de mascotas ========" << endl;
+
+        if (codigos.empty() || nombres.empty() || especies.empty() || razas.empty() || edades.empty() || propietarios.empty()){
+            cout << "No hay mascotas registradas. Por favor, registre una mascota primero." << endl;
+            return;
+        }
+
+        cout << "======== Bienvenido al sistema de gestión de mascotas ========" << endl;
         cout << "1. Registrar mascota" << endl;
         cout << "2. Listar mascotas" << endl;
         cout << "3. Buscar mascota" << endl;
