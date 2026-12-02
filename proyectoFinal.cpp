@@ -137,6 +137,11 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
     do
     {
 
+        if (codigos.empty() || nombres.empty() || especies.empty() || razas.empty() || edades.empty() || propietarios.empty()){
+            cout << "No hay mascotas registradas. Por favor, registre una mascota primero." << endl;
+            return;
+        }
+
         cout << "1. Buscar por código\n";
         cout << "2. Buscar por nombre\n";
         cout << "3. Buscar por especie\n";
@@ -481,11 +486,6 @@ int main()
 
     do
     {
-
-        if (codigos.empty() || nombres.empty() || especies.empty() || razas.empty() || edades.empty() || propietarios.empty()){
-            cout << "No hay mascotas registradas. Por favor, registre una mascota primero." << endl;
-            return;
-        }
 
         cout << "======== Bienvenido al sistema de gestión de mascotas ========" << endl;
         cout << "1. Registrar mascota" << endl;
