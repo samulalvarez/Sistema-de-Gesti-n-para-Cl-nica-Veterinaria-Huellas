@@ -65,6 +65,12 @@ int buscarPorNumero(const vector<int> &campo, int valor, const vector<int> &codi
 
 void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, const vector<string> &especies, const vector<string> &razas, const vector<int> &edades, const vector<string> &propietarios)
 {
+
+    if (codigos.empty()){
+        cout << "No hay mascotas registradas. Por favor, registre una mascota primero." << endl;
+        return;
+    }
+
     int numero;
     string texto;
     int opcion;
@@ -91,60 +97,65 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
             cin >> numero;
             this_thread::sleep_for(chrono::seconds(2));
             indiceBusqueda = buscarPorNumero(codigos, numero, codigos, nombres, especies, razas, edades, propietarios);
-            if (indiceBusqueda != -1)
+            if (indiceBusqueda != -1){
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
                 cout << "====================================" << endl;
+            }
             break;
         case 2:
             cout << "Ingrese el nombre de la mascota: " ;
             getline(cin, texto);
             this_thread::sleep_for(chrono::seconds(2));
             indiceBusqueda = buscarPorTexto(nombres, texto, codigos, nombres, especies, razas, edades, propietarios);
-            if (indiceBusqueda != -1)
+            if (indiceBusqueda != -1){
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
                 cout << "====================================" << endl;
+            }
             break;
         case 3:
             cout << "Ingrese la especie de la mascota: ";
             getline(cin, texto);
             this_thread::sleep_for(chrono::seconds(2));
             indiceBusqueda = buscarPorTexto(especies, texto, codigos, nombres, especies, razas, edades, propietarios);
-            if (indiceBusqueda != -1)
+            if (indiceBusqueda != -1){
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
                 cout << "====================================" << endl;
+            }
             break;
         case 4:
             cout << "Ingrese la raza de la mascota: ";
             getline(cin, texto);
             this_thread::sleep_for(chrono::seconds(2));
             indiceBusqueda = buscarPorTexto(razas, texto, codigos, nombres, especies, razas, edades, propietarios);
-            if (indiceBusqueda != -1)
+            if (indiceBusqueda != -1){
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
                 cout << "====================================" << endl;
+            }
             break;
         case 5:
             cout << "Ingrese la edad de la mascota: ";
             cin >> numero;
             this_thread::sleep_for(chrono::seconds(2));
             indiceBusqueda = buscarPorNumero(edades, numero, codigos, nombres, especies, razas, edades, propietarios);
-            if (indiceBusqueda != -1)
+            if (indiceBusqueda != -1){
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
                 cout << "====================================" << endl;
+            }
             break;
         case 6:
             cout << "Ingrese el nombre del propietario de la mascota: ";
             getline(cin, texto);
             this_thread::sleep_for(chrono::seconds(2));
             indiceBusqueda = buscarPorTexto(propietarios, texto, codigos, nombres, especies, razas, edades, propietarios);
-            if (indiceBusqueda != -1)
+            if (indiceBusqueda != -1){
                 mostrarMascota(indiceBusqueda, codigos, nombres, especies, razas, edades, propietarios);
                 cout << "====================================" << endl;
+            }
             break;
 
         case 0:
             break;
             
-
         default:
             cout << "Opción inválida" << endl;
         }
@@ -165,6 +176,7 @@ void menuModificar( int codigoBuscarModificar, vector<string> &nombres,  vector<
 
     do
     {
+        
         cout << "1. Modificar Nombre de la Mascota" << endl;
         cout << "2. Modificar edad de la Mascota" << endl;
         cout << "3. Modificar Nombre del propietario de la Mascota" << endl;
