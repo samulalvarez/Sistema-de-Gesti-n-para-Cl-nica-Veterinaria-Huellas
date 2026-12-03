@@ -353,63 +353,6 @@ void eliminarMascota(vector<int> &codigos, vector<string> &nombres, vector<strin
 }
 
 
-
-
-
-// FUNCION PARA CONSULTAR EL HISTORIAL
-
-void consultarHistorial(const vector<int>& codigos,const vector<string>& nombres,const vector<int>& codigosConsultas,const vector<string>& fechas,const vector<string>& motivos,const vector<string>& observaciones)
-{
-
-    int codigo;
-    bool encontrado = false;
-    int totalConsultas = 0;
-
-    cout << "Ingrese el código de la mascota: "<< endl;
-    cin >> codigo;
-
-    //Se busca la mascota
-    for (int i = 0; i < codigos.size(); i++)
-    {
-        if (codigos[i] == codigo)
-        {
-            cout << "Mascota encontrada: " << nombres[i] << endl;
-            encontrado = true;
-            break; 
-        }    
-    }
-    if (!encontrado)
-    {
-        cout << "Mascota no encontrada. "<< endl;
-        return; 
-    }
-    
-    cout << "----------------HISTORIAL DE CONSULTAS----------------" <<endl; 
-
-      //se recorren las consultas
-      for (int i = 0; i < codigosConsultas.size(); i++)
-      {
-        if (codigosConsultas[i] == codigo)
-        {
-            cout << "Fecha: " << fechas[i] << endl;
-            cout << "Motivo: " << motivos[i] << endl;
-            cout << "Observaciones: " << observaciones[i] << endl;
-            cout << "----------------------------------------" << endl;
-            totalConsultas++;
-        }
-      }
-
-    cout << "Total de consultas registradas: " << totalConsultas << endl;
-}
-    
-//OTRA FUNCION pero para contar consultas
-void estadisticasConsultas(const vector<int>&codigoConsulta)
-{ 
-    cout << "------------------ESTADISTICAS DE CONSULTAS----------------" << endl;
-        
-    cout << "Total de consultas registradas: " << codigoConsulta.size() << endl;
-}
-
 void validacionRegistro(int &validacion){
     while (cin.fail() || cin.peek() != '\n') { // cin.fail(), me indica si hubo un error en la entrada y cin.peek, mira el siguiente caracter
         cout << "Dato invalido, Intentelo nuevamente: ";
@@ -670,65 +613,6 @@ void consultarHistorial(const vector<int>& codigos,const vector<string>& nombres
         }
     }
 }
-
-
-
-// SE CONSULTA EL HISTORIAL
-
-void consultarHistorial(const vector<int>& codigos,const vector<string>& nombres,string consultas[10][10],int cantidadConsultas)
-{
-    if (codigos.empty())
-    {
-        cout << "No hay mascotas registradas." << endl;
-        return;
-    }
-
-    int codigo;
-    cout << "Ingrese el codigo de la mascota: "<< endl;
-    cin >> codigo;
-
-    int posicion = -1;
-
-    for (int i = 0; i < codigos.size(); i++)
-    {
-        if (codigos[i] == codigo)
-        {
-            posicion = i;
-            break;
-        }
-    }
-
-    if (posicion == -1)
-    {
-        cout << "No se encontro una mascota con ese codigo." << endl;
-        return;
-    }
-
-    cout << "===== HISTORIAL DE CONSULTAS =====" << endl;
-    cout << "Mascota: " << nombres[posicion] << endl;
-    cout << "Codigo: " << codigo << endl;
-
-    bool encontrado = false;
-
-    for (int i = 0; i < cantidadConsultas; i++)
-    {
-        if (consultas[i][0] == to_string(codigo))
-        {
-            encontrado = true;
-
-            cout << "Consulta #" << i + 1 << endl;
-            cout << "Fecha: " << consultas[i][1] << endl;
-            cout << "Motivo: " << consultas[i][2] << endl;
-            cout << "Observacion: " << consultas[i][3] << endl;
-        }
-    }
-
-    if (!encontrado)
-    {
-        cout << "Esta mascota no tiene consultas registradas." << endl;
-    }
-}
-
 
 
 
