@@ -14,7 +14,7 @@ void estadisticas(const vector<int> &edades, const vector<string> &especies, con
 {
     if (edades.empty())
     {
-        cout << "No hay mascotas registradas para mostrar estadísticas." << endl;
+        cout << "No hay mascotas registradas para mostrar estadisticas." << endl;
         return;
     }
     int total = edades.size();
@@ -36,11 +36,11 @@ void estadisticas(const vector<int> &edades, const vector<string> &especies, con
         }
     }
     double promedio = (double)sumaEdades / total;
-    cout << "Estadísticas de las mascotas registradas:" << endl;
+    cout << "Estadisticas de las mascotas registradas:" << endl;
     cout << "Total de mascotas registradas: " << total << endl;
     cout << "Edad promedio: " << promedio << endl;
 
-    cout << "Mascota más joven: " << nombres[menor] << " (Edad: " << edades[menor] << ")" << endl;
+    cout << "Mascota mas joven: " << nombres[menor] << " (Edad: " << edades[menor] << ")" << endl;
     cout << "Mascota mayor : " << nombres[mayor] << " (Edad: " << edades[mayor] << ")" << endl;
 
     // CONTARLAS POR ESPECIE y se valida que no se repitan
@@ -145,7 +145,7 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
     do
     {
 
-        cout << "1. Buscar por código\n";
+        cout << "1. Buscar por codigo\n";
         cout << "2. Buscar por nombre\n";
         cout << "3. Buscar por especie\n";
         cout << "4. Buscar por raza\n";
@@ -228,7 +228,7 @@ void menuBusqueda(const vector<int> &codigos, const vector<string> &nombres, con
         case 0:
             break;
         default:
-            cout << "Opción inválida" << endl;
+            cout << "Opcion invalida" << endl;
         }
 
     } while (opcion != 0);
@@ -637,7 +637,7 @@ int main()
     do
     {
 
-        cout << "======== Bienvenido al sistema de gestión de mascotas ========" << endl;
+        cout << "======== Bienvenido al sistema de gestion de mascotas ========" << endl;
         cout << "1. Registrar mascota" << endl;
         cout << "2. Listar mascotas" << endl;
         cout << "3. Buscar mascota" << endl;
@@ -663,7 +663,7 @@ int main()
             this_thread::sleep_for(chrono::seconds(3)); // Espera de 3 segundos
 
             int codigo;
-            cout << "Ingrese el código de la mascota: ";
+            cout << "Ingrese el codigo de la mascota: ";
             cin >> codigo;
             validacionRegistro(codigo);
             codigos.push_back(codigo);
@@ -713,7 +713,7 @@ int main()
                 for (int i = 0; i < totalMascotas; i++)
                 {
                     cout << "Mascota # " << i + 1 << endl;
-                    cout << "Código:  " << codigos[i] << endl;
+                    cout << "Codigo:  " << codigos[i] << endl;
                     cout << "Nombre:  " << nombres[i] << endl;
                     cout << "Especies:  " << especies[i] << endl;
                     cout << "Raza :  " << razas[i] << endl;
