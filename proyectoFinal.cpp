@@ -512,15 +512,18 @@ void registrarConsulta(const vector<int>& codigos,const vector<string>& nombres,
 
       cout << "Ingrese el motivo de la consulta: ";
       getline(cin,consultas[cantidadConsultas][2]);
+      cin.ignore();
 
       cout << "Ingrese una observacion general: ";
       getline(cin,consultas[cantidadConsultas][3]);
+      cin.ignore();
 
       consultas[cantidadConsultas][0] = to_string(codigo);
 
     cantidadConsultas++;
 
     cout << "Consulta registrada exitosamente para "<< nombres[posicion] << "!" << endl;
+    cin.ignore();
 }
 
 
